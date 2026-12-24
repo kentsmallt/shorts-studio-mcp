@@ -1,0 +1,13 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["kentsmallt"],
+  "name": "shorts-studio-mcp",
+  "description": "Local FFmpeg-powered Shorts, Reels & TikTok auto-editing MCP server and CLI (9:16 reframe, silence jump-cut trim, -14 LUFS mastering, safe-zone captions, batch QA pipeline).",
+  "repository": "https://github.com/kentsmallt/shorts-studio-mcp",
+  "homepage": "https://kentsmallt.github.io/shorts-studio-mcp/",
+  "license": "MIT",
+  "runtime": "python",
+  "transport": ["stdio"],
+  "requirements": ["python>=3.10", "ffmpeg", "ffprobe"],
+  "categories": ["video", "media", "automation", "developer-tools"]
+}

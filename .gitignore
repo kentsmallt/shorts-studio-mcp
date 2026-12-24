@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+gumroad-bundle/
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.srt
+*.ass
+.DS_Store

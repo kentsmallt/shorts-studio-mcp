@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shorts Studio MCP — Local FFmpeg Shorts Auto-Edit MCP Server &amp; CLI</title>
+  <meta name="description" content="Give Claude Desktop, Cursor, Windsurf, and Cline 6 local FFmpeg tools to auto-edit YouTube Shorts, TikTok, and Reels: 9:16 reframe, silence jump-cuts, -14 LUFS mastering, safe-zone captions, and batch QA." />
+  <link rel="canonical" href="https://kentsmallt.github.io/shorts-studio-mcp/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Shorts Studio MCP",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Linux, Windows",
+    "url": "https://kentsmallt.github.io/shorts-studio-mcp/",
+    "offers": [
+      {"@type": "Offer", "name": "Lite Open-Source", "price": "0", "priceCurrency": "USD"},
+      {"@type": "Offer", "name": "Pro Bundle", "price": "29", "priceCurrency": "USD", "url": "https://nutty230.gumroad.com/?utm_source=github_pages&utm_medium=landing&utm_campaign=shorts_studio_mcp_pro"}
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121826;
+      --surface-2: #192235;
+      --border: #26324d;
+      --text: #f3f6fc;
+      --muted: #9aa7c0;
+      --accent: #00e5ff;
+      --accent-2: #ffd60a;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky; top: 0; background: rgba(11,14,20,0.92); backdrop-filter: blur(8px); z-index: 10;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--text); }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease; cursor: pointer; border: none; font-size: 0.95rem;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #3b82f6); color: #05080f; }
+    .btn-gold { background: linear-gradient(135deg, var(--accent-2), #ff9f1c); color: #090b10; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      background: rgba(0,229,255,0.12); color: var(--accent); border: 1px solid rgba(0,229,255,0.3); margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .hero p { font-size: 1.12rem; color: var(--muted); max-width: 720px; margin: 0 auto 28px; }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .trust-row { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; color: var(--muted); font-size: 0.88rem; }
+    .section { padding: 52px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.8rem; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin-bottom: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+    }
+    .tab-btn.active { background: var(--accent); color: #05080f; border-color: var(--accent); }
+    pre {
+      background: #070a10; border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; overflow-x: auto; font-size: 0.88rem; color: #dbeafe; position: relative;
+    }
+    .copy-bar { display: flex; justify-content: flex-end; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.93rem; }
+    th { background: var(--surface-2); color: var(--text); }
+    td.center, th.center { text-align: center; }
+    .pro-box {
+      background: linear-gradient(135deg, rgba(255,214,10,0.08), rgba(0,229,255,0.08));
+      border: 1px solid rgba(255,214,10,0.45); border-radius: 14px; padding: 32px; text-align: center; margin-top: 28px;
+    }
+    .faq-item { margin-bottom: 18px; }
+    .faq-item h3 { font-size: 1.02rem; margin-bottom: 4px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.94rem; }
+    footer { padding: 36px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="./">Shorts Studio <span>MCP</span></a>
+      <div class="nav-links">
+        <a href="#tools">Tools</a>
+        <a href="#setup">MCP Setup</a>
+        <a href="#compare">Lite vs Pro</a>
+        <a href="./guide-ffmpeg-shorts-mcp.html">Q&amp;A Guide</a>
+        <a href="https://github.com/kentsmallt/shorts-studio-mcp" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-gold" href="https://nutty230.gumroad.com/?utm_source=github_pages&utm_medium=landing&utm_campaign=shorts_studio_mcp_pro" target="_blank" rel="noopener">Get Pro — $29</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div class="badge">MCP SERVER + CLI • 100% LOCAL FFMPEG • ZERO CLOUD FEES</div>
+    <h1>Auto-Edit YouTube Shorts, TikTok &amp; Reels Straight From Claude or Cursor</h1>
+    <p>One lightweight, zero-dependency Python MCP server that turns raw horizontal clips into jump-cut, 9:16 reframed, safe-zone captioned, -14 LUFS broadcast-mastered Shorts with JSON QA reports—entirely on your local machine.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://nutty230.gumroad.com/?utm_source=github_pages&utm_medium=landing&utm_campaign=shorts_studio_mcp_pro" target="_blank" rel="noopener">Get Pro Bundle ($29 One-Time)</a>
+      <a class="btn btn-primary" href="#setup">Copy MCP Config (Free Lite)</a>
+      <a class="btn btn-outline" href="https://github.com/kentsmallt/shorts-studio-mcp" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+    <div class="trust-row">
+      <span>✔ Works with Claude Desktop, Cursor, Windsurf &amp; Cline</span>
+      <span>✔ 10/10 Automated FFmpeg + JSON-RPC Tests</span>
+      <span>✔ One-Time License, No Subscription</span>
+    </div>
+  </header>
+
+  <section id="tools" class="section container">
+    <h2>6 Deterministic FFmpeg MCP Tools</h2>
+    <p class="sub">Every tool works both as an AI agent MCP tool call and as a standalone terminal command.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>probe_video</h3>
+        <p>Reads resolution, fps, codecs, duration, and EBU R128 integrated loudness (LUFS &amp; true peak dBTP).</p>
+      </div>
+      <div class="card">
+        <h3>auto_reframe_vertical</h3>
+        <p>Converts any 16:9 or 1:1 clip to crisp 1080×1920 vertical using Gaussian blur-pad, center-crop, or fit-pad.</p>
+      </div>
+      <div class="card">
+        <h3>silence_trim</h3>
+        <p>Uses FFmpeg <code>silencedetect</code> to cut dead air into tight, high-retention jump-cuts with configurable padding.</p>
+      </div>
+      <div class="card">
+        <h3>master_audio</h3>
+        <p>Two-pass EBU R128 normalization to -14 LUFS / -1.5 dBTP with an 80 Hz high-pass rumble filter.</p>
+      </div>
+      <div class="card">
+        <h3>burn_subtitles</h3>
+        <p>Renders styled SRT or ASS captions inside 9:16 safe zones so text never collides with TikTok/Shorts UI icons.</p>
+      </div>
+      <div class="card">
+        <h3>batch_pipeline</h3>
+        <p>1-command raw clip → jump-cut → 9:16 reframe → captions → -14 LUFS master + automated pass/fail QA JSON.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup" class="section container">
+    <h2>30-Second Setup (MCP &amp; CLI)</h2>
+    <p class="sub">Drop the config snippet into your AI editor or run directly from your terminal.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('claude', this)">Claude Desktop</button>
+      <button class="tab-btn" onclick="showTab('cursor', this)">Cursor / Windsurf</button>
+      <button class="tab-btn" onclick="showTab('cli', this)">CLI Quickstart</button>
+    </div>
+    <pre id="code-box"></pre>
+    <div class="copy-bar">
+      <button class="btn btn-outline" id="copy-btn" onclick="copyCode()">Copy Snippet</button>
+    </div>
+  </section>
+
+  <section id="compare" class="section container">
+    <h2>Free Lite Edition vs Pro Bundle ($29 One-Time)</h2>
+    <p class="sub">Start free with the MIT open-source engine. Upgrade once when you want the full 12-preset production suite, viral caption styles, and hands-free folder automation.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th class="center">Lite (Free MIT)</th>
+          <th class="center">Pro Bundle ($29 Once)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>6 Core FFmpeg MCP Tools + CLI</td><td class="center">✔</td><td class="center">✔</td></tr>
+        <tr><td>Starter Presets (Shorts / TikTok / Reels)</td><td class="center">3</td><td class="center"><strong>12 Production Profiles</strong></td></tr>
+        <tr><td>ASS Viral Caption Style Templates</td><td class="center">4 basic</td><td class="center"><strong>6 Studio Templates (.ass)</strong></td></tr>
+        <tr><td>n8n Workflow + Watch-Folder Cron Automation</td><td class="center">—</td><td class="center">✔</td></tr>
+        <tr><td>Batch QA Validator &amp; Multi-Platform Metadata Generator</td><td class="center">—</td><td class="center">✔</td></tr>
+        <tr><td>Commercial License &amp; Offline Lifetime Use</td><td class="center">MIT</td><td class="center"><strong>Pro Commercial</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="pro-box">
+      <h2>Ship 10× More Shorts Without Monthly SaaS Subscriptions</h2>
+      <p class="sub" style="margin: 10px auto 22px; max-width: 640px;">Pay $29 once. Keep 100% local FFmpeg speed, 12 production presets, 6 viral caption styles, n8n/Cron watch-folder automation, and commercial rights forever.</p>
+      <a class="btn btn-gold" href="https://nutty230.gumroad.com/?utm_source=github_pages&utm_medium=landing&utm_campaign=shorts_studio_mcp_pro" target="_blank" rel="noopener">Unlock Shorts Studio MCP Pro — $29 →</a>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Does Shorts Studio MCP upload my videos to any cloud server?</h3>
+      <p>No. Every operation executes locally via your installed FFmpeg and ffprobe binaries. Zero API keys, zero cloud rendering queues, zero monthly credits.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Which AI clients support this MCP server?</h3>
+      <p>Any MCP-compatible stdio client: Claude Desktop, Cursor, Windsurf, Cline, and custom Python/TypeScript agent harnesses. Both newline-delimited JSON-RPC 2.0 and Content-Length framing are supported.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What do I need installed to run it?</h3>
+      <p>Python 3.10+ and FFmpeg/ffprobe on your PATH. There are zero third-party Python runtime dependencies.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Shorts Studio MCP • Open-source Lite on <a href="https://github.com/kentsmallt/shorts-studio-mcp">GitHub</a> • Pro Bundle on <a href="https://nutty230.gumroad.com/?utm_source=github_pages&utm_medium=landing&utm_campaign=shorts_studio_mcp_pro">Gumroad</a> • <a href="./guide-ffmpeg-shorts-mcp.html">How to Automate Shorts with FFmpeg + MCP</a>
+    </div>
+  </footer>
+
+  <script>
+    const SNIPPETS = {
+      claude: `// ~/Library/Application Support/Claude/claude_desktop_config.json
+{
+  "mcpServers": {
+    "shorts-studio": {
+      "command": "python3",
+      "args": ["-m", "shorts_studio_mcp"],
+      "env": {
+        "PYTHONPATH": "/path/to/shorts-studio-mcp/src"
+      }
+    }
+  }
+}`,
+      cursor: `// .cursor/mcp.json (Cursor / Windsurf / Cline)
+{
+  "mcpServers": {
+    "shorts-studio": {
+      "command": "shorts-studio-mcp",
+      "args": ["serve"]
+    }
+  }
+}`,
+      cli: `# Install locally
+git clone https://github.com/kentsmallt/shorts-studio-mcp.git
+cd shorts-studio-mcp && pip install -e .
+
+# Run full 1-command Shorts pipeline + QA JSON
+shorts-studio-mcp batch raw_clip.mp4 ./exports \
+  --preset yt_shorts_standard \
+  --subtitles captions.srt`
+    };
+    let currentTab = 'claude';
+    function showTab(tab, el) {
+      currentTab = tab;
+      document.getElementById('code-box').textContent = SNIPPETS[tab];
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+    function copyCode() {
+      navigator.clipboard.writeText(SNIPPETS[currentTab]);
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Snippet'; }, 1600);
+    }
+    showTab('claude', document.querySelector('.tab-btn'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shorts-studio-mcp"
+version = "1.0.0"
+description = "Local FFmpeg-powered Shorts, Reels & TikTok auto-editing MCP server and CLI for Claude Desktop, Cursor, Windsurf, and AI agents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Kent", email = "0xnut6@mail.grokbot.com" }]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "ffmpeg",
+  "youtube-shorts",
+  "tiktok",
+  "reels",
+  "video-editing",
+  "auto-edit",
+  "loudnorm",
+  "subtitles",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+shorts-studio-mcp = "shorts_studio_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://kentsmallt.github.io/shorts-studio-mcp/"
+Repository = "https://github.com/kentsmallt/shorts-studio-mcp"
+"Pro Bundle" = "https://nutty230.gumroad.com/?utm_source=github&utm_medium=pyproject&utm_campaign=shorts_studio_mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
