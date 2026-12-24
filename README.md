@@ -111,3 +111,5 @@ PYTHONPATH=src pytest -v
 ## License
 
 MIT License (Lite Edition). See [LICENSE](LICENSE).
+
+<!-- mcp-name: io.github.kentsmallt/shorts-studio-mcp -->
