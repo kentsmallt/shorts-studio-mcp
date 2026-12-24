@@ -79,6 +79,20 @@ def _safe_float(val: Any) -> float | None:
         return None
 
 
+ALLOWED_X264_PRESETS = {
+    "ultrafast", "superfast", "veryfast", "faster", "fast", "medium", "slow", "slower", "veryslow"
+}
+
+
+def _validate_encode_params(preset: str, crf: int) -> tuple[str, int]:
+    if preset not in ALLOWED_X264_PRESETS:
+        raise ValueError(f"Unsupported x264 preset: {preset!r}. Allowed: {sorted(ALLOWED_X264_PRESETS)}")
+    crf_int = int(crf)
+    if not (0 <= crf_int <= 51):
+        raise ValueError(f"CRF must be between 0 and 51, got {crf_int}")
+    return preset, crf_int
+
+
 def _escape_ffmpeg_filter_path(path: Path) -> str:
     """Escape a filesystem path for use inside FFmpeg filtergraph single quotes."""
     s = str(path.resolve())
@@ -255,6 +269,7 @@ def silence_trim(
     out_path = Path(output_path)
     if not in_path.is_file():
         raise FileNotFoundError(f"Input video not found: {input_path}")
+    preset, crf = _validate_encode_params(preset, crf)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     meta = probe_video(str(in_path), measure_loudness=False)
@@ -276,7 +291,7 @@ def silence_trim(
             ffmpeg,
             "-hide_banner",
             "-i",
-            str(in_path),
+            str(in_path.resolve()),
             "-af",
             f"silencedetect=noise={noise_db}dB:d={min_silence_sec}",
             "-f",
@@ -345,7 +360,7 @@ def silence_trim(
             "-y",
             "-hide_banner",
             "-i",
-            str(in_path),
+            str(in_path.resolve()),
             "-filter_complex",
             fc,
             "-map",
@@ -407,7 +422,7 @@ def master_audio(
     final_filter = f"{hp_prefix}loudnorm=I={target_lufs}:TP={true_peak_dbtp}:LRA={lra}"
 
     if two_pass:
-        p1 = _run([ffmpeg, "-hide_banner", "-i", str(in_path), "-af", pass1_filter, "-f", "null", "-"])
+        p1 = _run([ffmpeg, "-hide_banner", "-i", str(in_path.resolve()), "-af", pass1_filter, "-f", "null", "-"])
         stats = _parse_loudnorm_json(p1.stderr)
         if stats:
             before_lufs = _safe_float(stats.get("input_i"))
@@ -430,7 +445,7 @@ def master_audio(
             "-y",
             "-hide_banner",
             "-i",
-            str(in_path),
+            str(in_path.resolve()),
             "-c:v",
             "copy",
             "-af",
@@ -539,6 +554,7 @@ def burn_subtitles(
         raise FileNotFoundError(f"Input video not found: {input_path}")
     if not sub_path.is_file():
         raise FileNotFoundError(f"Subtitle file not found: {subtitles_path}")
+    preset, crf = _validate_encode_params(preset, crf)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     cue_count = 0

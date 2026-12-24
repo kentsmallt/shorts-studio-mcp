@@ -297,3 +297,22 @@ def test_mcp_stdio_content_length_framing() -> None:
     parsed = json.loads(body)
     assert parsed["id"] == 99
     assert parsed["result"] == {}
+
+
+def test_encode_param_validation_blocks_injection(tmp_path: Path) -> None:
+    import pytest
+    from shorts_studio_mcp.ffmpeg_ops import _escape_ffmpeg_filter_path, _validate_encode_params
+
+    assert _validate_encode_params("fast", 20) == ("fast", 20)
+    with pytest.raises(ValueError):
+        _validate_encode_params("fast;rm -rf /", 20)
+    with pytest.raises(ValueError):
+        _validate_encode_params("fast", 99)
+    with pytest.raises(ValueError):
+        _validate_encode_params("fast", -1)
+
+    tricky = tmp_path / "it's:a_test.ass"
+    tricky.write_text("", encoding="utf-8")
+    escaped = _escape_ffmpeg_filter_path(tricky)
+    assert "\\'" in escaped or "\'" in escaped
+    assert r"\:" in escaped
