@@ -1,5 +1,7 @@
 # Shorts Studio MCP (`shorts-studio-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-kentsmallt-shorts-studio-mcp-d8f7d75e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-kentsmallt-shorts-studio-mcp-d8f7d75e)
+
 **Local, zero-cloud FFmpeg auto-editing MCP server & CLI for YouTube Shorts, TikTok, and Instagram Reels.**
 
 Give **Claude Desktop, Cursor, Windsurf, Cline**, or any MCP-compatible AI agent 6 deterministic, local FFmpeg video editing tools: metadata + LUFS probing, 9:16 vertical reframing, dead-silence jump-cut trimming, broadcast -14 LUFS audio mastering, safe-zone subtitle burning, and a 1-command batch pipeline with JSON QA reports.
