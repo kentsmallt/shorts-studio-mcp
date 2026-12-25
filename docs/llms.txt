@@ -28,3 +28,10 @@
 - [MCP Guard Kit ($19 / $39)](https://nutty230.gumroad.com/l/mcp-guard-kit)
 - [AgentCost Guard Kit ($19 / $39)](https://nutty230.gumroad.com/l/agentcost-guard-kit)
 - [AI DevSecOps Pro Bundle ($79)](https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle)
+
+## Flagship Platform & New Creator Kits
+- [MarginLumen Official Hub](https://marginlumen.com/) ([agent.json](https://marginlumen.com/.well-known/agent.json) · [openapi.json](https://marginlumen.com/openapi.json))
+- [Shorts Studio MCP agent.json](https://kentsmallt.github.io/shorts-studio-mcp/agent.json)
+- [ProLoop 30 Motion Backgrounds Pack ($19 / $39)](https://nutty230.gumroad.com/l/proloop-30-motion-pack)
+- [ShopSpy Shopify Inspector Pro ($19)](https://nutty230.gumroad.com/l/shopspy-shopify-pro)
+- [CleanClip Markdown & Notion Clipper Pro ($15)](https://nutty230.gumroad.com/l/cleanclip-notion-pro)

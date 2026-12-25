@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_type": "ai-agent-hub-discovery",
+  "updated_at": "2026-12-25",
+  "provider": {
+    "name": "Kent (@0xnut6) / MarginLumen",
+    "github": "https://github.com/kentsmallt",
+    "x": "https://x.com/0xnut6",
+    "apify": "https://apify.com/0xnut6",
+    "gumroad": "https://nutty230.gumroad.com/",
+    "canonical_platform": "https://marginlumen.com/"
+  },
+  "hub": {
+    "name": "Shorts Studio MCP",
+    "url": "https://kentsmallt.github.io/shorts-studio-mcp/",
+    "description": "Zero-dependency local FFmpeg MCP server + CLI for YouTube Shorts, TikTok & Reels.",
+    "llms_txt": "https://kentsmallt.github.io/shorts-studio-mcp/llms.txt",
+    "free_browser_tools": [
+      {
+        "name": "Shorts Studio MCP Docs",
+        "url": "https://kentsmallt.github.io/shorts-studio-mcp/",
+        "description": "Local FFmpeg MCP server for Claude Desktop & Cursor."
+      },
+      {
+        "name": "FFmpeg Shorts MCP Guide",
+        "url": "https://kentsmallt.github.io/shorts-studio-mcp/guide-ffmpeg-shorts-mcp.html",
+        "description": "How to automate 9:16 Shorts with FFmpeg + MCP."
+      }
+    ]
+  },
+  "canonical_agent_discovery": {
+    "platform_url": "https://marginlumen.com/",
+    "agent_json": "https://marginlumen.com/.well-known/agent.json",
+    "openapi_json": "https://marginlumen.com/openapi.json",
+    "llms_txt": "https://marginlumen.com/llms.txt",
+    "tariff_calculator": "https://marginlumen.com/tariff-calculator/"
+  },
+  "mcp_server": {
+    "protocol": "model-context-protocol",
+    "endpoint": "https://mcp.apify.com?tools=0xnut6/apify-mcp-security-auditor,0xnut6/apify-ai-readiness-geo-auditor,0xnut6/apify-shopify-store-intel,0xnut6/apify-website-tech-contact-extractor,0xnut6/apify-email-mx-verifier",
+    "billing_model": "pay-per-event",
+    "n8n_templates_url": "https://kentsmallt.github.io/apify-n8n-templates/",
+    "actors": [
+      {
+        "id": "0xnut6/apify-mcp-security-auditor",
+        "name": "MCP Config Security & Prompt-Injection Auditor",
+        "url": "https://apify.com/0xnut6/apify-mcp-security-auditor",
+        "mcp_endpoint": "https://mcp.apify.com?tools=0xnut6/apify-mcp-security-auditor",
+        "price_usd_per_event": 0.001,
+        "event_name": "audit-result"
+      },
+      {
+        "id": "0xnut6/apify-ai-readiness-geo-auditor",
+        "name": "AI Search & GEO Readiness Auditor (llms.txt & AI Crawlers)",
+        "url": "https://apify.com/0xnut6/apify-ai-readiness-geo-auditor",
+        "mcp_endpoint": "https://mcp.apify.com?tools=0xnut6/apify-ai-readiness-geo-auditor",
+        "price_usd_per_event": 0.0005,
+        "event_name": "audit-result"
+      },
+      {
+        "id": "0xnut6/apify-shopify-store-intel",
+        "name": "Shopify Store Pricing, Catalog & App Stack Intel",
+        "url": "https://apify.com/0xnut6/apify-shopify-store-intel",
+        "mcp_endpoint": "https://mcp.apify.com?tools=0xnut6/apify-shopify-store-intel",
+        "price_usd_per_event": 0.001,
+        "event_name": "extract-store"
+      },
+      {
+        "id": "0xnut6/apify-website-tech-contact-extractor",
+        "name": "Website Tech Stack, Pricing & Contact Email Extractor API",
+        "url": "https://apify.com/0xnut6/apify-website-tech-contact-extractor",
+        "mcp_endpoint": "https://mcp.apify.com?tools=0xnut6/apify-website-tech-contact-extractor",
+        "price_usd_per_event": 0.001,
+        "event_name": "extract-result"
+      },
+      {
+        "id": "0xnut6/apify-email-mx-verifier",
+        "name": "Bulk Email & Domain MX/SPF/DMARC Verifier",
+        "url": "https://apify.com/0xnut6/apify-email-mx-verifier",
+        "mcp_endpoint": "https://mcp.apify.com?tools=0xnut6/apify-email-mx-verifier",
+        "price_usd_per_event": 0.0005,
+        "event_name": "verify-email"
+      }
+    ]
+  },
+  "gumroad_pro_kits": [
+    {
+      "name": "ShopSpy Shopify Inspector Pro",
+      "price_usd": "19",
+      "url": "https://nutty230.gumroad.com/l/shopspy-shopify-pro"
+    },
+    {
+      "name": "CleanClip Markdown & Notion Clipper Pro",
+      "price_usd": "15",
+      "url": "https://nutty230.gumroad.com/l/cleanclip-notion-pro"
+    },
+    {
+      "name": "ProLoop 30 Commercial Motion Backgrounds Pack",
+      "price_usd": "19/39",
+      "url": "https://nutty230.gumroad.com/l/proloop-30-motion-pack"
+    },
+    {
+      "name": "E-Commerce Profit & CRO Command Kit",
+      "price_usd": "19",
+      "url": "https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit"
+    },
+    {
+      "name": "All-Access AI DevSecOps Pro Bundle",
+      "price_usd": "79",
+      "url": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle"
+    },
+    {
+      "name": "PromptShield Kit v1.0",
+      "price_usd": "29/49",
+      "url": "https://nutty230.gumroad.com/l/promptshield-kit"
+    },
+    {
+      "name": "SecretSweep CI Kit v1.0",
+      "price_usd": "29/49",
+      "url": "https://nutty230.gumroad.com/l/secretsweep-ci-kit"
+    },
+    {
+      "name": "AgentCost Guard Kit",
+      "price_usd": "19/39",
+      "url": "https://nutty230.gumroad.com/l/agentcost-guard-kit"
+    },
+    {
+      "name": "MCP Guard Kit",
+      "price_usd": "19/39",
+      "url": "https://nutty230.gumroad.com/l/mcp-guard-kit"
+    },
+    {
+      "name": "RulesGuard Kit",
+      "price_usd": "29/49",
+      "url": "https://nutty230.gumroad.com/l/rulesguard-kit"
+    },
+    {
+      "name": "ViralMotion Pro v1.0",
+      "price_usd": "19/39",
+      "url": "https://nutty230.gumroad.com/l/viralmotion-pro"
+    },
+    {
+      "name": "Shorts Studio MCP Pro",
+      "price_usd": "29/79",
+      "url": "https://nutty230.gumroad.com/l/shorts-studio-mcp-pro"
+    }
+  ]
+}
